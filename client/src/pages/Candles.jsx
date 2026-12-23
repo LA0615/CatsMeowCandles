@@ -1,21 +1,49 @@
+// TODO: Add logic for adding products to favorites when the user is logged in.
+// TODO: Replace the remaining placeholder product cards and descriptions.
+// TODO: Add cart logic for adding the selected product option to the cart.
+
 import CategoryBanner from "../components/CategoryBanner"; 
 import ProductCard from "../components/ProductCard"; 
 import { useState } from "react"; 
 import "../components/ProductCard.css";
 import "../components/CategoryBanner.css";
 
-// Placeholder products NEED TO CHANGE AND ADD PRODUCTS
-const placeholderProducts = [
+const candleProducts = [
   {
     id: 1,
-    name: "Seasonal  Candles",
-    description: "change this text.",
-    options: ["Small", "Medium", "Large"], // Example of product options
+    name: "Seasonal Candles",
+    description: "Hand-poured candles inspired by the current season.",
+    defaultImage: "/Seasonal Candle Display.png",
+    placeholderOption: "Select a size",
+    options: ["8 oz Jelly Jar", "6 oz Jar", "4 oz Jar"],
     images: [
-      { option: "Small", image: "lavender-small.jpg" },
-      { option: "Medium", image: "lavender-medium.jpg" },
-      { option: "Large", image: "lavender-large.jpg" }
-    ], // Example images for different sizes
+      { option: "8 oz Jelly Jar", image: "/seasonal-8oz.png" },
+      { option: "6 oz Jar", image: "/seasonal-6oz.png" },
+      { option: "4 oz Jar", image: "/seasonal-4oz.png" },
+    ],
+    optionDetails: [
+      {
+        option: "8 oz Jelly Jar",
+        containerSize: "8 oz",
+        netWeight: "6 oz",
+        price: 15.99,
+        description: "A cozy seasonal candle in a glass jelly jar.",
+      },
+      {
+        option: "6 oz Jar",
+        containerSize: "6 oz",
+        netWeight: "4.5 oz",
+        price: 12.99,
+        description: "A smaller seasonal candle with a warm fragrance.",
+      },
+      {
+        option: "4 oz Jar",
+        containerSize: "4 oz",
+        netWeight: "3 oz",
+        price: 9.99,
+        description: "A petite seasonal candle, perfect for gifting.",
+      },
+    ],
   },
   {
     id: 2,
@@ -93,7 +121,7 @@ const Candles = () => {
 
       {/* Product Grid */}
       <div className="product-grid">
-        {placeholderProducts.map((product) => (
+        {candleProducts.map((product) => (
           <ProductCard key={product.id} product={product} isLoggedIn={isLoggedIn} />
         ))}
       </div>
