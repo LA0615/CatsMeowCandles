@@ -86,14 +86,6 @@ const Home = () => {
           Thank you for visiting our website. We hope you find something you
           love! You can also check us out on{" "}
           <a
-            href="https://catsmeowcandles.etsy.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Etsy
-          </a>{" "}
-          and{" "}
-          <a
             href="https://www.instagram.com/catsmeowcandles/"
             target="_blank"
             rel="noopener noreferrer"

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { faEtsy, faInstagram } from "@fortawesome/free-brands-svg-icons";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import "./Footer.css";
 
 const Footer = () => {
@@ -63,26 +63,6 @@ const Footer = () => {
                 rel="noopener noreferrer"
               >
                 The Spot
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://catsmeowcandles.etsy.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FontAwesomeIcon
-                  icon={faEtsy}
-                  style={{
-                    fontSize: "1em",
-                    color: "f2542d",
-                    marginRight: "0.4em",
-                    width: "1.2em",
-                    height: "1.0em",
-                    fontWeight: "bold",
-                  }}
-                />
-                Etsy
               </a>
             </li>
             <li>

@@ -21,30 +21,62 @@ const ProductCard = ({ product, isLoggedIn }) => {
   };
 
   const [selectedOption, setSelectedOption] = useState(
-    product.options?.[0] || "Default Option"
+    product.placeholderOption ? "" : product.options?.[0] || "Default Option"
   );
   const [selectedImage, setSelectedImage] = useState(
-    product.images?.[0]?.image || "default-image.jpg"
+    product.defaultImage || product.images?.[0]?.image || "default-image.jpg"
   ); // Provide a fallback image
 
   const handleOptionChange = (e) => {
     const selected = e.target.value;
     setSelectedOption(selected);
 
-    // Update image based on selected option, check if product.images exists
+    // Use the selected image when available, otherwise return to the generic pack image.
     const selectedProductImage =
       product.images?.find((image) => image.option === selected)?.image ||
-      selectedImage; // Fallback to current image if no match found
+      product.defaultImage ||
+      "default-image.jpg";
     setSelectedImage(selectedProductImage);
   };
 
+  const handleImageError = () => {
+    if (selectedImage !== product.defaultImage) {
+      setSelectedImage(product.defaultImage || "default-image.jpg");
+    }
+  };
+
+  const selectedOptionDetails = product.optionDetails?.find(
+    (detail) => detail.option === selectedOption
+  );
+  const selectedPrice = selectedOptionDetails?.price ?? product.price;
+
   return (
     <div className="product-card">
-      <img src={selectedImage} alt={product.name} className="product-image" />
+      <img
+        src={selectedImage}
+        alt={selectedOption ? `${product.name} - ${selectedOption}` : product.name}
+        className="product-image"
+        onError={handleImageError}
+      />
       <h3 className="product-name">{product.name}</h3>
       <p className="product-description">{product.description}</p>
+      {typeof selectedPrice === "number" && (
+        <p className="product-price">${selectedPrice.toFixed(2)}</p>
+      )}
 
-      <p className="selected-option">Selected Option: {selectedOption}</p>
+      {selectedOptionDetails && (
+        <div className="selected-option-details">
+          {selectedOptionDetails.containerSize && (
+            <p>Container size: {selectedOptionDetails.containerSize}</p>
+          )}
+          {selectedOptionDetails.netWeight && (
+            <p>Net weight: {selectedOptionDetails.netWeight}</p>
+          )}
+          {selectedOptionDetails.description && (
+            <p>{selectedOptionDetails.description}</p>
+          )}
+        </div>
+      )}
       {/* Dropdown for scent/color options */}
       {product.options?.length > 0 ? (
         <select
@@ -52,6 +84,11 @@ const ProductCard = ({ product, isLoggedIn }) => {
           onChange={handleOptionChange}
           value={selectedOption}
         >
+          {product.placeholderOption && (
+            <option value="" disabled>
+              {product.placeholderOption}
+            </option>
+          )}
           {product.options.map((option, index) => (
             <option key={index} value={option}>
               {option}
@@ -79,6 +116,9 @@ const ProductCard = ({ product, isLoggedIn }) => {
 
 ProductCard.propTypes = {
   product: PropTypes.shape({
+    defaultImage: PropTypes.string,
+    placeholderOption: PropTypes.string,
+    price: PropTypes.number,
     options: PropTypes.arrayOf(PropTypes.string).isRequired,
     images: PropTypes.arrayOf(
       PropTypes.shape({
@@ -86,6 +126,15 @@ ProductCard.propTypes = {
         image: PropTypes.string,
       })
     ).isRequired,
+    optionDetails: PropTypes.arrayOf(
+      PropTypes.shape({
+        option: PropTypes.string,
+        containerSize: PropTypes.string,
+        netWeight: PropTypes.string,
+        price: PropTypes.number,
+        description: PropTypes.string,
+      })
+    ),
     name: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
   }).isRequired,
